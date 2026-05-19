@@ -1,0 +1,185 @@
+/* frontend/src/App.css */
+
+/* =========================================
+   GLOBAL THEME & SCROLLBAR
+   ========================================= */
+body {
+  background-color: #121212;
+  color: #ffffff;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Custom Dark-Mode Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #121212; 
+}
+::-webkit-scrollbar-thumb {
+  background: #333; 
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #007acc; 
+}
+
+/* =========================================
+   CINEMATIC GLASSMORPHISM & HOVER EFFECTS
+   ========================================= */
+.movie-card {
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+              box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+              border-color 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px); /* Lifts the card up slightly */
+  box-shadow: 0 15px 30px rgba(0, 122, 204, 0.15), 
+              0 0 20px rgba(0, 122, 204, 0.05) inset; /* Soft blue glow */
+  border-color: #007acc !important; /* Highlights the border */
+}
+
+.movie-poster {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  overflow: hidden;
+}
+
+.movie-card:hover .movie-poster {
+  transform: scale(1.04); /* Zooms the poster slightly */
+  box-shadow: 0 8px 16px rgba(0,0,0,0.8);
+}
+
+/* Clean up default button hover states */
+button {
+  transition: filter 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  filter: brightness(1.2);
+}
+
+button:active {
+  transform: scale(0.95); /* Satisfying click effect */
+}
+
+/* =========================================
+   MASONRY GRID SYSTEM (PINTEREST LAYOUT)
+   ========================================= */
+.masonry-grid {
+  column-count: 3; /* 3 columns on wide screens */
+  column-gap: 20px;
+  width: 100%;
+}
+
+.masonry-item {
+  break-inside: avoid; /* Prevents a card from being split in half across columns */
+  margin-bottom: 20px;
+  display: inline-block; /* Required for the avoid break to work perfectly */
+  width: 100%;
+}
+
+/* Make it responsive so it drops to 2 columns, then 1 column on smaller screens */
+@media (max-width: 1000px) {
+  .masonry-grid { column-count: 2; }
+}
+@media (max-width: 700px) {
+  .masonry-grid { column-count: 1; }
+}
+
+/* =========================================
+   TEXT UTILITIES & UI POLISH
+   ========================================= */
+/* The Spoiler Blur Effect */
+.spoiler-cover {
+  color: transparent;
+  text-shadow: 0 0 15px rgba(255,255,255,0.8);
+  transition: text-shadow 0.4s ease, color 0.4s ease;
+  cursor: pointer;
+}
+
+.spoiler-cover:hover {
+  color: #ddd;
+  text-shadow: none;
+}
+
+/* Terminal Accents for Metadata (Tags & Usernames) */
+.terminal-accent {
+  font-family: 'Courier New', Courier, monospace;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   CINEMATIC MICRO-ANIMATIONS
+   ========================================= */
+
+/* 1. Animated Film Strip Divider */
+.film-strip-divider {
+  height: 24px;
+  width: 100%;
+  background-color: #111;
+  background-image: 
+    linear-gradient(90deg, transparent 50%, #1a1a1a 50%),
+    linear-gradient(90deg, #111 25%, transparent 25%, transparent 75%, #111 75%);
+  background-size: 20px 100%, 20px 100%;
+  border-top: 2px dashed #333;
+  border-bottom: 2px dashed #333;
+  margin: 30px 0;
+  animation: scrollFilm 4s linear infinite;
+}
+
+@keyframes scrollFilm {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 40px 0, 40px 0; }
+}
+
+/* 2. The Clapperboard Button */
+.action-btn {
+  background-color: #007acc;
+  color: white;
+  font-weight: bold;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.action-btn .icon {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.action-btn:hover {
+  background-color: #008be6;
+  box-shadow: 0 0 15px rgba(0, 122, 204, 0.6);
+}
+
+/* Makes the clapperboard "snap" down */
+.action-btn:hover .icon {
+  transform: rotate(-15deg) scale(1.2);
+}
+
+/* 3. Cinematic Form Inputs */
+input, textarea {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #00e5ff; /* A sleek, neon sci-fi blue */
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+  background-color: #111;
+}

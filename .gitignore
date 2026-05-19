@@ -1,0 +1,12 @@
+# Node & React
+frontend/node_modules/
+frontend/dist/
+
+# Python & FastAPI
+backend/__pycache__/
+backend/venv/
+backend/env/
+
+# Environment Variables (Keep your TMDB API key safe!)
+.env
+frontend/.env
